@@ -22,7 +22,10 @@ class PreprocessingTests(unittest.TestCase):
         np.testing.assert_array_equal(np.sort(np.concatenate((train, validation, test))),
                                       np.arange(len(self.df)))
         for lga in self.groups.LGA:
-            days = [self.df.iloc[i].query("LGA == @lga").day_of_year for i in (train, validation, test)]
+            days = []
+            for indices in (train, validation, test):
+                subset = self.df.iloc[indices]
+                days.append(subset.loc[subset["LGA"] == lga, "day_of_year"])
             self.assertLess(days[0].max(), days[1].min())
             self.assertLess(days[1].max(), days[2].min())
 
