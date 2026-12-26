@@ -47,9 +47,9 @@ def conv1d_model(input_dim: int):
     model = tf.keras.Sequential(
         [
             tf.keras.layers.Input(shape=(input_dim, 1)),
-            tf.keras.layers.Conv1D(filters=32, kernel_size=3, activation="relu"),
-            tf.keras.layers.MaxPool1D(pool_size=2),
-            tf.keras.layers.Conv1D(filters=64, kernel_size=3, activation="relu"),
+            tf.keras.layers.Conv1D(filters=32, kernel_size=3, padding="same", activation="relu"),
+            tf.keras.layers.MaxPool1D(pool_size=2, padding="same"),
+            tf.keras.layers.Conv1D(filters=64, kernel_size=3, padding="same", activation="relu"),
             tf.keras.layers.GlobalMaxPool1D(),
             tf.keras.layers.Dense(32, activation="relu"),
             tf.keras.layers.Dense(4, activation="softmax"),

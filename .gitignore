@@ -3,3 +3,16 @@ venv_arm/
 **/__pycache__/
 *.log
 venv_arm
+
+# Generate TLS material locally; never commit private keys.
+/certs/
+/results/*.npz
+/results/*.json
+
+# Local experiment outputs
+/processed/ausgrid/
+/results/
+/logs_*.txt
+/venv-tff/
+/.venv/
+.DS_Store
