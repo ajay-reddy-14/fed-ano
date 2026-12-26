@@ -1,16 +1,5 @@
 import tensorflow as tf
-
-# ---------------- HYBRID MODEL ---------------- #
-
-import tensorflow as tf
 from models.models_tff import (
-    logistic_regression,
-    ffnn_model,
-    conv1d_model,
-    autoencoder_models,
-    rnn_model,
-    lstm_model,
-    gru_model,
     hybrid_cnn_bilstm,
 )
 def hybrid_cnn_bilstm_attention(input_dim: int) -> tf.keras.Model:
@@ -41,9 +30,7 @@ def hybrid_cnn_bilstm_attention(input_dim: int) -> tf.keras.Model:
         optimizer=tf.keras.optimizers.Adam(1e-3),
         loss=tf.keras.losses.SparseCategoricalCrossentropy(),
         metrics=[
-            tf.keras.metrics.CategoricalAccuracy(name="accuracy"),
-            tf.keras.metrics.Precision(name="precision"),
-            tf.keras.metrics.Recall(name="recall"),
+            tf.keras.metrics.SparseCategoricalAccuracy(name="accuracy"),
         ],
     )
 
@@ -72,8 +59,8 @@ def ffnn_model(input_dim):
 def conv1d_model(input_dim):
     model = tf.keras.Sequential([
         tf.keras.layers.Input(shape=(input_dim, 1)),
-        tf.keras.layers.Conv1D(32, 3, activation="relu"),
-        tf.keras.layers.MaxPooling1D(2),
+        tf.keras.layers.Conv1D(32, 3, padding="same", activation="relu"),
+        tf.keras.layers.MaxPooling1D(2, padding="same"),
         tf.keras.layers.Flatten(),
         tf.keras.layers.Dense(32, activation='relu'),
         tf.keras.layers.Dense(4, activation="softmax"),
@@ -115,9 +102,7 @@ def compile_model(model):
         optimizer=tf.keras.optimizers.Adam(1e-3),
         loss=tf.keras.losses.SparseCategoricalCrossentropy(),
         metrics=[
-            tf.keras.metrics.CategoricalAccuracy(name="accuracy"),
-            tf.keras.metrics.Precision(name="precision"),
-            tf.keras.metrics.Recall(name="recall"),
+            tf.keras.metrics.SparseCategoricalAccuracy(name="accuracy"),
         ],
     )
 
@@ -125,6 +110,8 @@ def compile_model(model):
 # ---------------- SELECTOR ---------------- #
 
 def get_model_by_name(name: str, input_dim: int) -> tf.keras.Model:
+    if input_dim < 1:
+        raise ValueError("input_dim must be positive.")
     name = name.lower()
 
     if name == "logistic":

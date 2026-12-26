@@ -1,0 +1,6 @@
+# Separate Python 3.10 environment: TFF 0.71 uses TensorFlow 2.14.
+tensorflow-federated==0.71.0
+tensorflow==2.14.1
+numpy~=1.25.2
+pandas>=2.0,<3
+scikit-learn>=1.3,<1.7
